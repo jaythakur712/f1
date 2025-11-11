@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Jaydeep – Projects</title>
+  <meta name="description" content="Projects by Jaydeep – Frontend & Backend Developer" />
+  <link rel="stylesheet" href="styles.css" /> <!-- अगर तुम CSS अलग फाइल में रखना चाहो तो -->
+  <style>
+    :root{
+      --bg: #f7f7fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e5e7eb;
+      --pill: #f1f5f9;
+      --accent: #111827;
+      --link: #1d4ed8;
+    }
+    .dark{
+      --bg: #0b1220;
+      --card: #0f172a;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --pill: #0b1325;
+      --accent: #f8fafc;
+      --link: #93c5fd;
+    }
+    body{
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Arial;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+
+
+    .nav a {
+  text-decoration: none;
+  opacity: .9;
+  color: var(--text);   /* हमेशा text color रहे */
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.nav a:hover {
+  text-decoration: underline;
+}
+
+/* Active link style */
+.nav a.active {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+
+
+    a{ color: var(--link); text-decoration: none; }
+    .container{ max-width: 960px; margin: 0 auto; padding: 16px; }
+    .nav{ position: sticky; top: 0; background: color-mix(in oklab, var(--card) 80%, transparent);
+       border-bottom: 1px solid var(--border); backdrop-filter: blur(6px); }
+    .nav-inner{ display: flex; align-items: center; gap: 12px; height: 56px;color:inherit; }
+    .spacer{ flex: 1; }
+    .btn{ border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 8px 10px;
+       border-radius: 14px; cursor: pointer; font-size: 14px; }
+
+    .stack{ display: grid; gap: 16px; }
+    .grid{ display: grid; gap: 16px; }
+    @media (min-width: 640px){ .grid.cols-2{ grid-template-columns: repeat(2, 1fr); } }
+    .card{ background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 1px 6px rgba(15,23,42,.05); }
+    h1{ margin: 0; font-size: clamp(28px, 2.6vw, 36px); color: var(--accent); }
+    h2{ margin: 0 0 12px 0; font-size: 22px; color: var(--accent); }
+    h3{ margin: 0 0 6px 0; font-size: 18px; color: var(--accent); }
+    .muted{ color: var(--muted); }
+    .row{ display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill{ display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px;
+       border: 1px solid var(--border); background: var(--pill); font-size: 13px; white-space: nowrap; }
+
+
+  @media print { .nav, .print-hide { display: none!important; } body{ background:#fff; } }
+
+          /* motion*/
+
+.card {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s ease forwards;
+}
+
+/* हर card पर अलग delay */
+.card:nth-child(1) { animation-delay: 0s; }
+.card:nth-child(2) { animation-delay: 0.3s; }
+.card:nth-child(3) { animation-delay: 0.6s; }
+.card:nth-child(4) { animation-delay: 0.9s; }
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+  </style>
+</head>
+<body>
+  <div class="nav">
+    <div class="container nav-inner">
+      <a href="index.html"><strong>Jaydeep</strong></a>
+      <div class="spacer"></div>
+      <a href="CV.html">Home</a>
+      <a href="About.html">About</a>
+      <a href="Skill.html">Skills</a>
+      <a href="Experience.html">Experience</a>
+      <a href="project.html">Projects</a>
+      <a href="education.html">Education</a>
+      <a href="contact.html">Contact</a>
+
+      <!--<button class="btn print-hide" onclick="toggleDark()" aria-label="Toggle dark mode">Dark</button>-->
+     <button id="theme-toggle" class="btn print-hide" onclick="toggleDark()">Dark</button>
+    </div>
+  </div>
+
+  <main class="container stack">
+    <header class="card">
+      <h1>Projects</h1>
+      <p class="muted">Here are some of my recent works and experiments.</p>
+    </header>
+
+    <section class="grid cols-2">
+      <div class="card stack">
+        <h3>ThanksAgain.Shop</h3>
+        <p>An e-commerce website managed end-to-end — from design to SEO.</p>
+        <div class="row">
+          <a class="pill" href="https://thanksagain.shop" target="_blank">Live Demo</a>
+        </div>
+        <div class="row">
+          <span class="pill">WordPress</span>
+          <span class="pill">Web Design</span>
+          <span class="pill">SEO</span>
+          <span class="pill">Content Management</span>
+        </div>
+      </div>
+
+      <div class="card stack">
+        <h3>Portfolio Website</h3>
+        <p>A responsive personal portfolio built with HTML, CSS, and JS.</p>
+        <div class="row">
+          <a class="pill" href="#" target="_blank">Live Demo</a>
+        </div>
+        <div class="row">
+          <span class="pill">HTML</span>
+          <span class="pill">CSS</span>
+          <span class="pill">JavaScript</span>
+        </div>
+      </div>
+
+      <div class="card stack">
+        <h3>Data Dashboard</h3>
+        <p>A mock analytics dashboard to practice data visualization skills.</p>
+        <div class="row">
+          <a class="pill" href="#" target="_blank">Demo</a>
+        </div>
+        <div class="row">
+          <span class="pill">Excel</span>
+          <span class="pill">Data Analytics</span>
+          <span class="pill">Charts</span>
+        </div>
+      </div>
+
+      <div class="card stack">
+        <h3>Blog Prototype</h3>
+        <p>A simple blog layout experimenting with SEO-friendly structure.</p>
+        <div class="row">
+          <a class="pill" href="#" target="_blank">Demo</a>
+        </div>
+        <div class="row">
+          <span class="pill">HTML</span>
+          <span class="pill">WordPress</span>
+          <span class="pill">SEO Basics</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+<!--
+  <script>
+    const root = document.documentElement;
+    function applyTheme(t){ if(t === 'dark'){ root.classList.add('dark'); } else { root.classList.remove('dark'); } }
+    function toggleDark(){ const next = root.classList.contains('dark') ? 'light' : 'dark'; localStorage.setItem('theme', next); applyTheme(next); }
+    applyTheme(localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+ 
+  
+  const root = document.documentElement;
+  const toggleBtn = document.getElementById("theme-toggle");
+</script>
+-->
+<script>
+  const root = document.documentElement;
+  const toggleBtn = document.getElementById("theme-toggle");
+
+  function applyTheme(t){
+    if(t === 'dark'){
+      root.classList.add('dark');
+      toggleBtn.textContent = "Light";   // dark mode → button shows Light
+    } else {
+      root.classList.remove('dark');
+      toggleBtn.textContent = "Dark";    // light mode → button shows Dark
+    }
+  }
+
+  function toggleDark(){
+    const next = root.classList.contains('dark') ? 'light' : 'dark';
+    localStorage.setItem('theme', next);
+    applyTheme(next);
+  }
+
+  // On page load
+  applyTheme(localStorage.getItem('theme') || 
+             (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,   // animation duration
+      once: true        // only animate once
+    });
+  </script>
+</body>
+</html>

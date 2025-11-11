@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About – Jaydeep</title>
+  <meta name="description" content="About page for Jaydeep – Frontend & Backend Developer" />
+  <link rel="canonical" href="about.html" />
+  <style>
+    :root{
+      --bg: #f7f7fb;          
+      --card: #ffffff;        
+      --text: #0f172a;        
+      --muted: #475569;       
+      --border: #e5e7eb;      
+      --pill: #f1f5f9;        
+      --accent: #111827;      
+      --link: #1d4ed8;        
+    }
+    .dark{
+      --bg: #0b1220;
+      --card: #0f172a;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --pill: #0b1325;
+      --accent: #f8fafc;
+      --link: #93c5fd;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body{
+      font-family: system-ui,-apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans";
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    a{ color: var(--link); }
+    .container{ max-width: 960px; margin: 0 auto; padding: 16px; }
+
+    /* Nav */
+    .nav{ position: sticky; top: 0; z-index: 10; backdrop-filter: blur(6px); background: color-mix(in oklab, var(--card) 80%, transparent); 
+      border-bottom: 1px solid var(--border); }
+    .nav-inner{ display: flex; align-items: center; gap: 12px; height: 56px; }
+    .nav a{ text-decoration: none; opacity: .95; color: inherit; }
+    .nav a:hover{ text-decoration: underline; }
+    .spacer{ flex: 1; }
+    .btn{ border: 1px solid var(--border); background: var(--card); color: var(--text); padding: 8px 10px;
+       border-radius: 14px; font-size: 14px; cursor: pointer; }
+
+    /* Card */
+    .card{ background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 24px; box-shadow: 0 1px 6px rgba(15,23,42,.05); }
+    .stack{ display: grid; gap: 16px; }
+
+    h1{ margin: 0; font-size: clamp(28px, 2.6vw, 36px); line-height: 1.2; color: var(--accent); }
+    h2{ margin: 0 0 12px 0; font-size: 22px; color: var(--accent); }
+    h3{ margin: 0 0 6px 0; font-size: 16px; color: var(--accent); }
+    p{ margin: 0; }
+    .muted{ color: var(--muted); }
+
+    .row{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .pill{ display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border);
+       background: var(--pill); font-size: 13px; white-space: nowrap; color: var(--text); }
+    .grid{ display: grid; gap: 16px; }
+    @media (min-width: 640px){ .grid.cols-2{ grid-template-columns: repeat(2, 1fr); } }
+    .list{ margin: 8px 0 0 18px; padding: 0; }
+    .list li{ margin: 6px 0; }
+    .section{ margin-bottom: 18px; }
+    .link{ text-decoration: underline; text-underline-offset: 3px; }
+    footer{ margin-bottom: 24px; }
+
+    /* Profile */
+    .about-wrapper{ display: flex; flex-direction: column; gap: 16px; }
+    @media (min-width: 640px){
+      .about-wrapper{ flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .profile-pic{ width: 200px; height: 200px; border-radius: 50%; object-fit:fill; border: 3px solid var(--border); }
+
+    /* Timeline */
+    .timeline{ position: relative; margin-left: 8px; }
+    .timeline::before{ content: ""; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+    .timeline-item{ position: relative; padding-left: 24px; margin-bottom: 14px; }
+    .timeline-item::before{ content: ""; position: absolute; left: 2px; top: 6px; width: 12px; height: 12px; border-radius: 999px; 
+    background: var(--pill); border: 2px solid var(--border); }
+
+    /* Print */
+    @media print {
+      .nav, .print-hide { display: none !important; }
+      body { background: #fff; }
+      .container{ padding: 0; }
+      .card{ box-shadow: none; border-color: #ddd; }
+      a{ color: inherit; text-decoration: none; }
+      h1,h2{ color:#000 !important; }
+      .card{ page-break-inside: avoid; }
+    }
+
+        /* motion*/
+
+.card {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s ease forwards;
+}
+
+/* हर card पर अलग delay */
+.card:nth-child(1) { animation-delay: 0s; }
+.card:nth-child(2) { animation-delay: 0.3s; }
+.card:nth-child(3) { animation-delay: 0.6s; }
+.card:nth-child(4) { animation-delay: 0.9s; }
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+  </style>
+</head>
+<body>
+  <!-- Nav -->
+  <div class="nav">
+    <div class="container nav-inner">
+      <a href="index.html"><strong>Jaydeep</strong></a>
+      <div class="spacer"></div>
+      <a href="CV.html">Home</a>
+      <a href="About.html">About</a>
+      <a href="Skill.html">Skills</a>
+      <a href="Experience.html">Experience</a>
+      <a href="project.html">Projects</a>
+      <a href="education.html">Education</a>
+      <a href="contact.html">Contact</a>
+
+
+     <!--<button class="btn print-hide" onclick="toggleDark()" aria-label="Toggle dark mode">Dark</button>-->
+     <button id="theme-toggle" class="btn print-hide" onclick="toggleDark()">Dark</button>
+
+    </div>
+  </div>
+
+  <main class="container stack">
+    <!-- Hero / Summary -->
+    <header class="card section">
+      <div class="about-wrapper">
+        <div class="stack">
+          <h1>About Jaydeep</h1>
+          <p class="muted">Frontend &amp; Backend Developer • New Delhi, India</p>
+          <p>
+            I’m an aspiring full‑stack developer focused on clean UI, fast performance, 
+            <br>and practical business value.
+            I currently run <a class="link" href="https://thanksagain.shop" target="_blank" rel="noreferrer">ThanksAgain.Shop</a>
+            end‑to‑end<br>
+            — from design and content to SEO and operations. Alongside, I’m pursuing
+            a <br>B.S. in Digital Marketing &amp; Data Analytics, building strong foundations in analytics,<br>
+            growth, and product thinking.
+          </p>
+          <div class="row">
+            <span class="pill">Sangam Vihar, New Delhi</span>
+            <a class="pill link" href="mailto:jaytkumar2431@gmail.com">jaytkumar2431@gmail.com</a>
+            <a class="pill link" href="tel:9315088519">9315088519</a>
+          </div>
+          <div class="row badges">
+            <a class="link" href="https://instagram.com/thanksagain.shop" target="_blank" rel="noreferrer">Instagram: @thanksagain.shop</a>
+            <a class="link" href="https://thanksagain.shop" target="_blank" rel="noreferrer">Website: thanksagain.shop</a>
+          </div>
+        </div>
+        <!-- Replace src with your deployed image path, not a local C: path -->
+ 
+      </div>
+    </header>
+
+    <!-- Quick Facts -->
+    <section class="card section">
+      <h2>Quick Facts</h2>
+      <div class="grid cols-2">
+        <div class="stack">
+          <h3>What I Do</h3>
+          <ul class="list">
+            <li>Design, build, and manage WordPress sites and small web apps.</li>
+            <li>Own e‑commerce operations: listings, merchandising, UX, and basic SEO.</li>
+            <li>Create content and optimize pages using analytics insights.</li>
+          </ul>
+        </div>
+        <div class="stack">
+          <h3>Currently Learning</h3>
+          <div class="row">
+            <span class="pill">Digital Marketing</span>
+            <span class="pill">Data Analytics</span>
+            <span class="pill">SEO Basics</span>
+            <span class="pill">Content Management</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Snapshot -->
+    <section class="card section">
+      <h2>Skills Snapshot</h2>
+      <div class="row">
+        <span class="pill">Web Design</span>
+        <span class="pill">Web Development</span>
+        <span class="pill">WordPress</span>
+        <span class="pill">Excel</span>
+        <span class="pill">Video Editing</span>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section class="card section">
+      <h2>Timeline</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <h3>Founder &amp; Website Manager – ThanksAgain.Shop <span class="muted">(2025 – Present)</span></h3>
+          <p class="muted">Building an e‑commerce presence and improving UX, SEO, and conversion.</p>
+        </div>
+        <div class="timeline-item">
+          <h3>DSEU University – B.S Digital Marketing &amp; Data Analytics <span class="muted">(2nd Year, Expected 2025)</span></h3>
+          <p class="muted">Combining tech with marketing analytics and growth strategy.</p>
+        </div>
+        <div class="timeline-item">
+          <h3>CBSE Board – 12th Pass <span class="muted">(2024)</span></h3>
+        </div>
+        <div class="timeline-item">
+          <h3>Certifications</h3>
+          <ul class="list">
+            <li>Advanced Diploma in Computer Science (2024)</li>
+            <li>Diploma in Web Design &amp; Web Development (2023)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Highlights -->
+    <section class="card section">
+      <h2>Highlights</h2>
+      <div class="grid cols-2">
+        <div class="stack">
+          <h3>Why work with me?</h3>
+          <ul class="list">
+            <li>Hands‑on owner mindset from running my own store.</li>
+            <li>Design + development + content: end‑to‑end execution.</li>
+            <li>Comfortable learning new tools and shipping fast.</li>
+          </ul>
+        </div>
+        <div class="stack">
+          <h3>Hobbies</h3>
+          <div class="row">
+            <span class="pill">BGMI</span>
+            <span class="pill">Hip‑Hop Music</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="card section">
+      <h2>Let’s Connect</h2>
+      <p>
+        Open to internships, freelance, and entry‑level roles. Email
+        <a class="link" href="mailto:jaytkumar2431@gmail.com">jaytkumar2431@gmail.com</a>
+        or call <a class="link" href="tel:9315088519">9315088519</a>.
+      </p>
+      <div class="row" style="margin-top: 8px;">
+        <a class="btn" href="CV.html">← Back to Main</a>
+        <a class="btn" href="https://thanksagain.shop" target="_blank" rel="noreferrer">Visit Store</a>
+      </div>
+    </section>
+
+    <footer class="card section">
+      <p class="muted">© <span id="y"></span> Jaydeep • Made with HTML/CSS</p>
+    </footer>
+  </main>
+
+<!--
+  <script>
+    const root = document.documentElement;
+    function applyTheme(t){ if(t === 'dark'){ root.classList.add('dark'); } else { root.classList.remove('dark'); } }
+    function toggleDark(){ const next = root.classList.contains('dark') ? 'light' : 'dark'; localStorage.setItem('theme', next); applyTheme(next); }
+    applyTheme(localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+ 
+  
+  const root = document.documentElement;
+  const toggleBtn = document.getElementById("theme-toggle");
+</script>
+-->
+<script>
+  const root = document.documentElement;
+  const toggleBtn = document.getElementById("theme-toggle");
+
+  function applyTheme(t){
+    if(t === 'dark'){
+      root.classList.add('dark');
+      toggleBtn.textContent = "Light";   // dark mode → button shows Light
+    } else {
+      root.classList.remove('dark');
+      toggleBtn.textContent = "Dark";    // light mode → button shows Dark
+    }
+  }
+
+  function toggleDark(){
+    const next = root.classList.contains('dark') ? 'light' : 'dark';
+    localStorage.setItem('theme', next);
+    applyTheme(next);
+  }
+
+  // On page load
+  applyTheme(localStorage.getItem('theme') || 
+             (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,   // animation duration
+      once: true        // only animate once
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Skills – Jaydeep</title>
+  <meta name="description" content="Detailed skills page for Jaydeep – Frontend & Backend Developer" />
+  <style>
+    :root{
+      --bg: #f7f7fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e5e7eb;
+      --pill: #f1f5f9;
+      --accent: #111827;
+      --link: #1d4ed8;
+    }
+    .dark{
+      --bg: #0b1220;
+      --card: #0f172a;
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --border: #1f2937;
+      --pill: #0b1325;
+      --accent: #f8fafc;
+      --link: #93c5fd;
+    }
+    *{box-sizing:border-box;}
+    html,body{margin:0;padding:0;}
+    body{
+      font-family: system-ui,-apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, "Helvetica Neue", Arial, "Noto Sans";
+      color:var(--text);background:var(--bg);line-height:1.6;
+    }
+    a{color:var(--link);}
+    .container{max-width:960px;margin:0 auto;padding:16px;}
+
+    /* Nav */
+    .nav{position:sticky;top:0;z-index:10;backdrop-filter:blur(6px);background:color-mix(in oklab, var(--card) 80%, transparent);border-bottom:1px solid var(--border);}
+    .nav-inner{display:flex;align-items:center;gap:12px;height:56px;}
+    .nav a{text-decoration:none;opacity:.95;color:inherit;}
+    .nav a:hover{text-decoration:underline;}
+    .spacer{flex:1;}
+    .btn{border:1px solid var(--border);background:var(--card);color:var(--text);padding:8px 10px;border-radius:14px;font-size:14px;cursor:pointer;}
+
+    /* Card */
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:24px;box-shadow:0 1px 6px rgba(15,23,42,.05);}
+    .stack{display:grid;gap:16px;}
+
+    h1{margin:0;font-size:clamp(28px,2.6vw,36px);line-height:1.2;color:var(--accent);}
+    h2{margin:0 0 12px 0;font-size:22px;color:var(--accent);}
+    h3{margin:0 0 6px 0;font-size:16px;color:var(--accent);}
+    p{margin:0;}
+    .muted{color:var(--muted);}
+
+    .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;}
+    .pill{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;border:1px solid var(--border);background:var(--pill);
+      font-size:13px;white-space:nowrap;color:var(--text);}
+    .grid{display:grid;gap:16px;}
+    @media(min-width:640px){.grid.cols-2{grid-template-columns:repeat(2,1fr);} }
+    .list{margin:8px 0 0 18px;padding:0;}
+    .list li{margin:6px 0;}
+    .section{margin-bottom:18px;}
+    .link{text-decoration:underline;text-underline-offset:3px;}
+    footer{margin-bottom:24px;}
+
+    /* Progress bars */
+    .skill-bar{background:var(--pill);border-radius:999px;overflow:hidden;height:10px;}
+    .skill-fill{height:100%;background:var(--link);}
+
+    @media print{.nav,.print-hide{display:none!important;}body{background:#fff;}.container{padding:0;}
+    .card{box-shadow:none;border-color:#ddd;}a{color:inherit;text-decoration:none;}h1,h2{color:#000!important;}.card{page-break-inside:avoid;}}
+        /* motion*/
+
+.card {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.8s ease forwards;
+}
+
+/* हर card पर अलग delay */
+.card:nth-child(1) { animation-delay: 0s; }
+.card:nth-child(2) { animation-delay: 0.3s; }
+.card:nth-child(3) { animation-delay: 0.6s; }
+.card:nth-child(4) { animation-delay: 0.9s; }
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+  </style>
+</head>
+<body>
+  <!-- Nav -->
+  <div class="nav">
+    <div class="container nav-inner">
+      <a href="index.html"><strong>Jaydeep</strong></a>
+      <div class="spacer"></div>
+      <a href="CV.html">Home</a>
+      <a href="About.html">About</a>
+      <a href="Skill.html">Skills</a>
+      <a href="Experience.html">Experience</a>
+      <a href="project.html">Projects</a>
+      <a href="education.html">Education</a>
+      <a href="contact.html">Contact</a>
+
+     <!--<button class="btn print-hide" onclick="toggleDark()" aria-label="Toggle dark mode">Dark</button>-->
+     <button id="theme-toggle" class="btn print-hide" onclick="toggleDark()">Dark</button>
+
+    </div>
+  </div>
+
+  <main class="container stack">
+    <header class="card section">
+      <h1>Skills in Depth</h1>
+      <p class="muted">A deeper look into my technical, creative, and analytical capabilities.</p>
+    </header>
+
+    <!-- Core Skills -->
+    <section class="card section">
+      <h2>Core Technical Skills</h2>
+      <div class="stack">
+        <div>
+          <h3>Web Design</h3>
+          <p>I specialize in creating clean, responsive, and user‑friendly interfaces with HTML, CSS, and design principles focused on usability and aesthetics.</p>
+          <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+        </div>
+        <div>
+          <h3>Web Development</h3>
+          <p>Experience in building and managing websites, with a foundation in frontend & backend logic, and hands‑on work with WordPress and custom code.</p>
+          <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+        </div>
+        <div>
+          <h3>WordPress</h3>
+          <p>Deep knowledge of themes, plugins, WooCommerce setup, and site optimization for SEO and speed.</p>
+          <div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div>
+        </div>
+        <div>
+          <h3>Excel</h3>
+          <p>Good command over formulas, data analysis, pivot tables, and reports for decision making.</p>
+          <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+        </div>
+        <div>
+          <h3>Video Editing</h3>
+          <p>Experience in editing videos for social media and e‑commerce, adding effects, transitions, and optimizing formats.</p>
+          <div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Learning & Tools -->
+    <section class="card section">
+      <h2>Currently Learning</h2>
+      <div class="stack">
+        <div>
+          <h3>Digital Marketing</h3>
+          <p>Understanding social media, content strategy, and performance marketing. Applying techniques directly on <a class="link" href="https://thanksagain.shop" target="_blank">ThanksAgain.Shop</a>.</p>
+          <div class="skill-bar"><div class="skill-fill" style="width:60%"></div></div>
+        </div>
+        <div>
+          <h3>Data Analytics</h3>
+          <p>Learning how to use analytics tools to track performance, understand user behavior, and make data‑driven decisions.</p>
+          <div class="skill-bar"><div class="skill-fill" style="width:55%"></div></div>
+        </div>
+        <div>
+          <h3>SEO Basics</h3>
+          <p>On‑page optimization, keyword research, and building a foundation for organic traffic growth.</p>
+          <div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Soft Skills -->
+    <section class="card section">
+      <h2>Soft Skills</h2>
+      <ul class="list">
+        <li>Problem solving and critical thinking</li>
+        <li>Adaptability and quick learning</li>
+        <li>Communication and teamwork</li>
+        <li>Entrepreneurial mindset from running an e‑commerce business</li>
+      </ul>
+    </section>
+
+    <!-- CTA -->
+    <section class="card section">
+      <h2>Want to know more?</h2>
+      <p>Check out my <a class="link" href="about.html">About page</a> for career timeline and story, or head back to <a class="link" href="CV.html">Home</a>.</p>
+    </section>
+
+    <footer class="card section">
+      <p class="muted">© <span id="y"></span> Jaydeep • Skills Page</p>
+    </footer>
+  </main>
+
+ <!--
+  <script>
+    const root = document.documentElement;
+    function applyTheme(t){ if(t === 'dark'){ root.classList.add('dark'); } else { root.classList.remove('dark'); } }
+    function toggleDark(){ const next = root.classList.contains('dark') ? 'light' : 'dark'; localStorage.setItem('theme', next); applyTheme(next); }
+    applyTheme(localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+ 
+  
+  const root = document.documentElement;
+  const toggleBtn = document.getElementById("theme-toggle");
+</script>
+-->
+<script>
+  const root = document.documentElement;
+  const toggleBtn = document.getElementById("theme-toggle");
+
+  function applyTheme(t){
+    if(t === 'dark'){
+      root.classList.add('dark');
+      toggleBtn.textContent = "Light";   // dark mode → button shows Light
+    } else {
+      root.classList.remove('dark');
+      toggleBtn.textContent = "Dark";    // light mode → button shows Dark
+    }
+  }
+
+  function toggleDark(){
+    const next = root.classList.contains('dark') ? 'light' : 'dark';
+    localStorage.setItem('theme', next);
+    applyTheme(next);
+  }
+
+  // On page load
+  applyTheme(localStorage.getItem('theme') || 
+             (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,   // animation duration
+      once: true        // only animate once
+    });
+  </script>
+</body>
+</html>
